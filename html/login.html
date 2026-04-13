@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Josh Rumbold | Login</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <style>
+      .login-page {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+        background: #f4f4f4;
+      }
+
+      .login-card {
+        width: min(100%, 420px);
+        padding: 36px 32px;
+        background: #ffffff;
+        border: 1px solid #d9d9d9;
+      }
+
+      .login-title {
+        margin: 0 0 10px;
+        font-family: var(--hero-font);
+        font-size: clamp(2.2rem, 5vw, 3rem);
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .login-copy {
+        margin: 0 0 28px;
+        color: var(--muted);
+        font-family: var(--menu-font);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .login-form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .login-label {
+        display: grid;
+        gap: 8px;
+        font-family: var(--menu-font);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .login-input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #cfcfcf;
+        border-radius: 0;
+        font: inherit;
+      }
+
+      .login-input:focus {
+        outline: 2px solid #bdbdbd;
+        outline-offset: 1px;
+      }
+
+      .login-button,
+      .demo-login {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #000000;
+        background: #000000;
+        color: #ffffff;
+        font-family: var(--menu-font);
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .demo-login {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .login-status {
+        min-height: 1.5em;
+        margin: 0;
+        color: var(--muted);
+        font-family: var(--menu-font);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <h1 class="login-title">Login</h1>
+      <p class="login-copy">
+        Enter your username and password, or use the demo login for instant
+        access.
+      </p>
+
+      <form class="login-form">
+        <label class="login-label" for="username">
+          Username
+          <input class="login-input" id="username" name="username" type="text" />
+        </label>
+
+        <label class="login-label" for="password">
+          Password
+          <input
+            class="login-input"
+            id="password"
+            name="password"
+            type="password"
+          />
+        </label>
+
+        <button class="login-button" type="submit">Login</button>
+        <button class="demo-login" type="button" id="demo-login">
+          Demo Login
+        </button>
+        <p class="login-status" id="login-status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script>
+      const adminSessionKey = "rumboldAdminSession";
+      const form = document.querySelector(".login-form");
+      const usernameInput = document.querySelector("#username");
+      const passwordInput = document.querySelector("#password");
+      const demoLoginButton = document.querySelector("#demo-login");
+      const status = document.querySelector("#login-status");
+      const adminUrl = "./admin.html";
+
+      const hasAdminSession = () => {
+        try {
+          return Boolean(localStorage.getItem(adminSessionKey));
+        } catch (error) {
+          return false;
+        }
+      };
+
+      const saveAdminSession = (username) => {
+        localStorage.setItem(
+          adminSessionKey,
+          JSON.stringify({
+            username,
+            loginTime: Date.now(),
+          }),
+        );
+      };
+
+      function goToAdmin(message, username) {
+        status.textContent = message;
+        if (username) {
+          saveAdminSession(username);
+        }
+        window.location.href = adminUrl;
+      }
+
+      if (hasAdminSession()) {
+        window.location.href = adminUrl;
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!username || !password) {
+          status.textContent = "Enter both username and password.";
+          return;
+        }
+
+        goToAdmin("Logging in...", username);
+      });
+
+      demoLoginButton.addEventListener("click", () => {
+        usernameInput.value = "demo@rumbold.co";
+        passwordInput.value = "demo123";
+        goToAdmin("Demo login ready...", usernameInput.value);
+      });
+    </script>
+  </body>
+</html>

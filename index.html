@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Josh Rumbold</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="top-rule"></div>
+    <header
+      class="site-header"
+      id="home"
+      data-site-header
+      data-nav-level="root"
+      data-active-page="work"
+    ></header>
+
+    <section
+      class="hero-banner"
+      aria-label="Featured header image area"
+      aria-roledescription="carousel"
+    >
+      <div class="hero-carousel" id="hero-carousel"></div>
+      <div class="hero-content"></div>
+      <p class="hero-tag">photos - videos</p>
+      <div
+        class="hero-pagination"
+        id="hero-pagination"
+        aria-label="Hero image slides"
+      ></div>
+    </section>
+    <section class="ecom-section" id="brand-work-section" hidden>
+      <div class="ecom-header">
+        <h2 class="ecom-title">Brand Work</h2>
+      </div>
+      <div id="brand-work-style-stack-root"></div>
+    </section>
+    <section class="ecom-section" id="wedding-work-section" hidden>
+      <div class="ecom-header">
+        <h2 class="ecom-title">Weddings</h2>
+      </div>
+      <div id="wedding-work-style-stack-root"></div>
+    </section>
+    <div class="image-lightbox" id="image-lightbox" aria-hidden="true">
+      <div class="image-lightbox-backdrop" data-lightbox-close></div>
+      <div class="image-lightbox-dialog" role="dialog" aria-modal="true">
+        <button
+          class="image-lightbox-close"
+          type="button"
+          id="image-lightbox-close"
+          aria-label="Close image viewer"
+        >
+          ×
+        </button>
+        <img class="image-lightbox-image" id="image-lightbox-image" alt="" />
+      </div>
+    </div>
+    <footer class="site-footer">
+      <div class="footer-divider"></div>
+
+      <div class="footer-content">
+        <p class="footer-left">
+          &copy; <span id="year"></span> Josh Rumbold. All rights reserved.
+        </p>
+        <p class="footer-right">
+          Powered by
+          <a href="https://dashingwebdesigns.com" target="_blank" class="brand"
+            >Dashing Web Designs</a
+          >
+        </p>
+      </div>
+    </footer>
+    <script src="js/site-header.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
